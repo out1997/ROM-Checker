@@ -12,7 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download checkrom.py
-        run: curl -H "Accept: application/vnd.github.raw+json" -L "https://github.com{{ github.repository }}/contents/checkrom.py?ref=main" -o checkrom.py
+        run: |
+          curl -fL \
+            -H "Accept: application/vnd.github.raw+json" \
+            "https://github.com{{ github.repository }}/contents/checkrom.py?ref=main" \
+            -o checkrom.py
 
       - name: Set up Python
         uses: actions/setup-python@v6
