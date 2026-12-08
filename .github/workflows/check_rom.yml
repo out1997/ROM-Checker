@@ -15,9 +15,8 @@ jobs:
         run: |
           curl -fL \
             -H "Accept: application/vnd.github.raw+json" \
-            "https://github.com{{ github.repository }}/contents/checkrom.py?ref=main" \
+            "https://github.com" \
             -o checkrom.py
-
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
