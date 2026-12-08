@@ -9,15 +9,22 @@ jobs:
   check-rom:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ github.ref_name }}
-      - uses: actions/setup-python@v6
+      - name: Download checkrom.py
+        run: curl -sSL "https://githubusercontent.com{{ github.repository }}/${{ github.ref_name }}/checkrom.py" -o checkrom.py
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: browser-actions/setup-chrome@v2
-      - run: pip install selenium requests
-      - env:
+
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v2
+
+      - name: Install Python dependencies
+        run: pip install selenium requests
+
+      - name: Run ROM availability check
+        env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
         run: python checkrom.py
