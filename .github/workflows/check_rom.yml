@@ -1,1 +1,30 @@
+name: ROM Date Monitor
 
+on:
+  schedule:
+    - cron: '*/5 * * * *' # Runs automatically every ~10 minutes
+  workflow_dispatch:       # Adds a manual "Run workflow" button for testing
+
+jobs:
+  check-rom:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install Python dependencies
+        run: pip install selenium requests
+
+      - name: Run ROM availability check
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python checkrom.py
