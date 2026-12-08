@@ -3,7 +3,6 @@ name: ROM Date Monitor
 on:
   workflow_dispatch:
 
-# Prevents overlapping runs if a check takes longer than 5 minutes
 concurrency:
   group: rom-date-monitor
   cancel-in-progress: false
@@ -12,16 +11,13 @@ jobs:
   check-rom:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download checkrom.py
+        run: curl -H "Accept: application/vnd.github.raw+json" -L "https://github.com{{ github.repository }}/contents/checkrom.py?ref=main" -o checkrom.py
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-          cache: 'pip'
 
       - name: Install Python dependencies
         run: pip install selenium requests
