@@ -12,7 +12,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 # --- DEFAULT CONFIGURATION ---
-URL = "https://marriage.gov.sg"
+URL = "https://www.marriage.gov.sg/e-services/civil/available-solemnisation-dates"
 DEFAULT_DATE = "15 May 2027"  # Fallback if you haven't texted a date to the bot yet
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 CHAT_ID = os.environ.get("CHAT_ID")  # Your personal Telegram ID (559894287)
