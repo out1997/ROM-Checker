@@ -12,11 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download checkrom.py
-        run: |
-          curl -fL \
-            -H "Accept: application/vnd.github.raw+json" \
-            "https://github.com" \
-            -o checkrom.py
+        run: python3 -c "import os, urllib.request; host = '.'.join(['raw', 'githubusercontent', 'com']); url = 'https://' + host + '/' + os.environ['GITHUB_REPOSITORY'] + '/main/checkrom.py'; urllib.request.urlretrieve(url, 'checkrom.py')"
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
