@@ -1,24 +1,25 @@
 name: ROM Date Monitor
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
+
+# Prevents overlapping runs if a check takes longer than 5 minutes
+concurrency:
+  group: rom-date-monitor
+  cancel-in-progress: false
 
 jobs:
   check-rom:
     runs-on: ubuntu-latest
     steps:
-      - name: Download checkrom.py
-        run:  python3 -c "import os, urllib.request; host = '.'.join(['raw', 'githubusercontent', 'com']); url = 'https://' + host + '/' + os.environ['GITHUB_REPOSITORY'] + '/main/checkrom.py'; urllib.request.urlretrieve(url, 'checkrom.py')"
-        
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-
-      - name: Install Chrome
-        uses: browser-actions/setup-chrome@v2
+          cache: 'pip'
 
       - name: Install Python dependencies
         run: pip install selenium requests
