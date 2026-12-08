@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download checkrom.py
-        run:  |
-          python3 -c "import os, urllib.request; host = '.'.join(['raw', 'githubusercontent', 'com']); url = 'https://' + host + '/' + os.environ['REPO'] + '/main/checkrom.py'; print('Fetching:', url); urllib.request.urlretrieve(url, 'checkrom.py')"
+        run:  python3 -c "import os, urllib.request; host = '.'.join(['raw', 'githubusercontent', 'com']); url = 'https://' + host + '/' + os.environ['GITHUB_REPOSITORY'] + '/main/checkrom.py'; urllib.request.urlretrieve(url, 'checkrom.py')"
+        
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
