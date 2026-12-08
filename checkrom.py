@@ -44,7 +44,7 @@ def telegram_api_url(method):
     host = ".".join(["api", "telegram", "org"])
     return f"https://{host}/bot{BOT_TOKEN}/{method}"
 
-def send_telegram(message):
+def send_telegram(message, silent=False):
     """Sends a Telegram message directly to your personal CHAT_ID."""
     if not BOT_TOKEN or not CHAT_ID:
         print("BOT_TOKEN or CHAT_ID is missing.")
@@ -52,11 +52,16 @@ def send_telegram(message):
     try:
         resp = requests.post(
             telegram_api_url("sendMessage"),
-            json={"chat_id": CHAT_ID, "text": message},
+            json={
+                "chat_id": CHAT_ID,
+                "text": message,
+                "parse_mode": "HTML",
+                "disable_notification": silent
+            },
             timeout=15
         )
         resp.raise_for_status()
-        print("Telegram log/alert delivered successfully.")
+        print(f"Telegram log/alert delivered successfully (silent={silent}).")
     except Exception as e:
         print(f"Telegram send error: {e}")
 
@@ -246,13 +251,19 @@ def main():
         # Send all captured SGT logs to your Telegram chat
         logs_text = log_buffer.getvalue()
         if available_venues:
-            header = (
-                f"🚨 ROM SLOT OPEN ({day} {month_full})!\n"
-                f"Book now: https://marriage.gov.sg"
+            venues_html = "\n".join([f"• <b>{v}</b>" for v in available_venues])
+            alert_msg = (
+                f"🚨🚨 <b>ROM SLOT OPEN!</b> 🚨🚨\n\n"
+                f"📅 <b>Date:</b> {day} {month_full}\n"
+                f"📍 <b>Available Venue(s):</b>\n{venues_html}\n\n"
+                f"👉 <a href='https://marriage.gov.sg'>Book Now via Singpass</a>\n\n"
+                f"<pre>{logs_text}</pre>"
             )
-            send_telegram(header + logs_text)
+            # Loud alert: vibrates and rings your phone!
+            send_telegram(alert_msg, silent=False)
         else:
-            send_telegram(logs_text)
+            log_msg = f"📋 <b>[LOG]</b> No slots open for <b>{day} {month_full}</b>\n<pre>{logs_text}</pre>"
+            send_telegram(log_msg, silent=True)
 
 if __name__ == "__main__":
     main()
