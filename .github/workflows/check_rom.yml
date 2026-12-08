@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download checkrom.py
-        run: run: curl -fSL "https://githubusercontent.com" -o checkrom.py
+        run: curl -fSL "https://githubusercontent.com" -o checkrom.py
 
       - name: Set up Python
         uses: actions/setup-python@v6
