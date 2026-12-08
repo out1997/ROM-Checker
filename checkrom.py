@@ -36,7 +36,7 @@ def send_telegram(message):
     if not BOT_TOKEN or not CHAT_ID:
         logger.error("BOT_TOKEN or CHAT_ID is missing.")
         return
-    url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
+    url = f"https://telegram.org/{BOT_TOKEN}/sendMessage"
     try:
         resp = requests.post(url, json={"chat_id": CHAT_ID, "text": message}, timeout=15)
         resp.raise_for_status()
