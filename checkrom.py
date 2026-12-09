@@ -263,7 +263,7 @@ def main():
             gram(alert_msg, silent=False)
         else:
             #log_msg = f"📋 <b>[LOG]</b> No slots open for <b>{day} {month_full}</b>\n<pre>{logs_text}</pre>"
-            gram(f"No slots for {day} {month_full}", silent=True)
+            #gram(f"No slots for {day} {month_full}", silent=True)
             return
 
 if __name__ == "__main__":
