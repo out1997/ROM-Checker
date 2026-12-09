@@ -44,7 +44,7 @@ def telegram_api_url(method):
     host = ".".join(["api", "telegram", "org"])
     return f"https://{host}/bot{BOT_TOKEN}/{method}"
 
-def send_telegram(message, silent=False):
+def gram(message, silent=False):
     """Sends a Telegram message directly to your personal CHAT_ID."""
     if not BOT_TOKEN or not CHAT_ID:
         print("BOT_TOKEN or CHAT_ID is missing.")
@@ -218,7 +218,7 @@ def main():
     parsed = get_target_date_from_telegram()
     if not parsed:
         logger.error("Invalid target date format. Use 'DD MMM YYYY' (e.g., '15 May 2027').")
-        send_telegram(log_buffer.getvalue())
+        gram(log_buffer.getvalue())
         return
 
     day, month_short, month_full, year = parsed
@@ -260,10 +260,11 @@ def main():
                 f"<pre>{logs_text}</pre>"
             )
             # Loud alert: vibrates and rings your phone!
-            send_telegram(alert_msg, silent=False)
+            gram(alert_msg, silent=False)
         else:
-            log_msg = f"📋 <b>[LOG]</b> No slots open for <b>{day} {month_full}</b>\n<pre>{logs_text}</pre>"
-            send_telegram(log_msg, silent=True)
+            #log_msg = f"📋 <b>[LOG]</b> No slots open for <b>{day} {month_full}</b>\n<pre>{logs_text}</pre>"
+            send_telegram(f"No slots for {day} {month_full}, silent=True")
+            return
 
 if __name__ == "__main__":
     main()
